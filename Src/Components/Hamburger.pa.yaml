@@ -1,0 +1,78 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+ComponentDefinitions:
+  Hamburger:
+    DefinitionType: CanvasComponent
+    CustomProperties:
+      alpha:
+        PropertyKind: Input
+        DisplayName: alpha
+        Description: A custom property
+        DataType: Number
+        Default: =1
+      angle:
+        PropertyKind: Input
+        DisplayName: angle
+        Description: A custom property
+        DataType: Number
+        Default: =0
+    Properties:
+      Height: =100
+      Width: =100
+    Children:
+      - Top:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =Color.White
+            DisabledFill: =Top.Fill
+            FocusedBorderColor: =Top.BorderColor
+            HoverBorderColor: =ColorFade(Top.BorderColor, 20%)
+            HoverColor: =ColorFade(Top.Color, 20%)
+            HoverFill: =Top.Fill
+            Icon: =Icon.ArrowRight
+            PressedBorderColor: =ColorFade(Top.BorderColor, -20%)
+            PressedColor: =ColorFade(Top.Color, -20%)
+            PressedFill: =Top.Fill
+            Rotation: =-1*Hamburger.angle
+            X: =Middle.X
+            Y: =Hamburger.Height/2-Hamburger.Height/2-Top.Height/2+3
+      - Bottom:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =Color.White
+            DisabledFill: =Bottom.Fill
+            FocusedBorderColor: =Bottom.BorderColor
+            HoverBorderColor: =ColorFade(Bottom.BorderColor, 20%)
+            HoverColor: =ColorFade(Bottom.Color, 20%)
+            HoverFill: =Bottom.Fill
+            Icon: =Icon.ArrowRight
+            PressedBorderColor: =ColorFade(Bottom.BorderColor, -20%)
+            PressedColor: =ColorFade(Bottom.Color, -20%)
+            PressedFill: =Bottom.Fill
+            Rotation: =Hamburger.angle
+            X: =Middle.X
+            Y: =Hamburger.Height-Bottom.Height/2-3
+      - Middle:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(255,255,255,Hamburger.alpha)
+            DisabledFill: =Middle.Fill
+            FocusedBorderColor: =Middle.BorderColor
+            HoverBorderColor: =ColorFade(Middle.BorderColor, 20%)
+            HoverColor: =ColorFade(Middle.Color, 20%)
+            HoverFill: =Middle.Fill
+            Icon: =Icon.ArrowRight
+            PressedBorderColor: =ColorFade(Middle.BorderColor, -20%)
+            PressedColor: =ColorFade(Middle.Color, -20%)
+            PressedFill: =Middle.Fill
+            X: =Hamburger.Width-Bottom.Width/2
+            Y: =Hamburger.Height/2-Middle.Height/2

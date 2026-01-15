@@ -1,0 +1,1582 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  ScrPub:
+    Properties:
+      LoadingSpinnerColor: =RGBA(0, 51, 102, 1)
+      OnVisible: |-
+        =/*
+        If(
+            VarImpersonateIMG,
+            ClearCollect(
+                CollInsight0,
+                AddColumns(
+                    Filter(
+                        RITPeople,
+                        VarUser = Title
+                    ),
+                    'Project Title',
+                    LookUp(
+                        RITMaster,
+                        M_ID = ID,
+                        Title
+                    )
+                )
+            ),
+            ClearCollect(
+                CollInsight0,
+                AddColumns(
+                    Filter(
+                        RITPeople,
+                        Office365Users.MyProfile().DisplayName = Title
+                    ),
+                    'Project Title',
+                    LookUp(
+                        RITMaster,
+                        M_ID = ID,
+                        Title
+                    )
+                )
+            )
+        );
+        If(
+            VarImpersonateIMG,
+            ClearCollect(
+                CollInsightCollab,
+                RemoveIf(
+                    ShowColumns(
+                        Filter(
+                            RITPeople,
+                            M_ID in CollInsight0.M_ID
+                        ),
+                        Title,
+                        M_ID,
+                        Role
+                    ),
+                    Title = VarUser
+                )
+            ),
+            ClearCollect(
+                CollInsightCollab,
+                RemoveIf(
+                    ShowColumns(
+                        Filter(
+                            RITPeople,
+                            M_ID in CollInsight0.M_ID
+                        ),
+                        Title,
+                        M_ID,
+                        Role
+                    ),
+                    Title = Office365Users.MyProfile().DisplayName
+                )
+            )
+        );
+        UpdateContext(
+            {
+                ctxBackgroundRedColor: 24,
+                ctxBackgroundGreenColor: 200,
+                ctxBackgroundBlueColor: 153
+            }
+        );
+        UpdateContext(
+            {
+                ctxLineTilt1: -20,
+                ctxLineTilt2: 10
+            }
+        )*/
+    Children:
+      - DataTable1:
+          Control: DataTable@1.0.3
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Open Sans'
+            HeadingColor: =RGBA(255, 255, 255, 1)
+            HeadingFill: =RGBA(0, 51, 102, 1)
+            HeadingFont: =Font.'Open Sans'
+            HoverFill: =RGBA(153, 205, 255, .2)
+            Items: |-
+              =Table(
+                  ForAll(
+                      ParseJSON(varCollREF),
+                      {
+                          Date_Accepted: DateValue(ThisRecord.Date_Accepted),
+                          Full_Name: Text(ThisRecord.Full_Name),
+                          Full_Name2: Text(ThisRecord.Full_Name2),
+                          Full_Name3: Text(ThisRecord.Full_Name3),
+                          Full_Name4: Text(ThisRecord.Full_Name4),
+                          Full_Name5: Text(ThisRecord.Full_Name5),
+                          Overall_Rating: Value(ThisRecord.Overall_Rating),
+                          Rev1_Rating: Value(ThisRecord.Rev1_Rating),
+                          Rev2_Rating: Value(ThisRecord.Rev2_Rating),
+                          Rev1_Originality: Value(ThisRecord.Rev1_Originality),
+                          Rev2_Originality: Value(ThisRecord.Rev2_Originality),
+                          Rev1_Significance: Value(ThisRecord.Rev1_Significance),
+                          Rev2_Significance: Value(ThisRecord.Rev2_Significance),
+                          Rev1_Rigour: Value(ThisRecord.Rev1_Rigour),
+                          Rev2_Rigour: Value(ThisRecord.Rev2_Rigour),
+                          Title1: Text(ThisRecord.Title1),
+                          Rev1_O_Comment: Text(ThisRecord.Rev1_O_Comment),
+                          Rev2_O_Comment: Text(ThisRecord.Rev2_O_Comment),
+                          Ext_O_Comment: Text(ThisRecord.Ext_O_Comment),
+                          Rev1_S_Comment: Text(ThisRecord.Rev1_S_Comment),
+                          Rev2_S_Comment: Text(ThisRecord.Rev2_S_Comment),
+                          Ext_S_Comment: Text(ThisRecord.Ext_S_Comment),
+                          Rev1_R_Comment: Text(ThisRecord.Rev1_R_Comment),
+                          Rev2_R_Comment: Text(ThisRecord.Rev2_R_Comment),
+                          Ext_R_Comment: Text(ThisRecord.Ext_R_Comment),
+                          Panel_Summary: Text(ThisRecord.Panel_Summary),
+                          Justification: Text(ThisRecord.Justification)
+                      }
+                  )
+              )
+            SelectedFill: =RGBA(0, 51, 102, .2)
+            Visible: =false
+            Width: =1268
+            X: =60
+            Y: =60
+          Children:
+            - Title1_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Title1"
+                  FieldName: ="Title1"
+                  Order: =28
+                  Text: =ThisItem.Title1
+            - Rev2_Significance_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev2_Significance"
+                  FieldName: ="Rev2_Significance"
+                  Order: =27
+                  Text: =ThisItem.Rev2_Significance
+            - Rev2_S_Comment_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev2_S_Comment"
+                  FieldName: ="Rev2_S_Comment"
+                  Order: =26
+                  Text: =ThisItem.Rev2_S_Comment
+            - Rev2_Rigour_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev2_Rigour"
+                  FieldName: ="Rev2_Rigour"
+                  Order: =25
+                  Text: =ThisItem.Rev2_Rigour
+            - Rev2_Rating_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev2_Rating"
+                  FieldName: ="Rev2_Rating"
+                  Order: =24
+                  Text: =ThisItem.Rev2_Rating
+            - Rev2_R_Comment_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev2_R_Comment"
+                  FieldName: ="Rev2_R_Comment"
+                  Order: =23
+                  Text: =ThisItem.Rev2_R_Comment
+            - Rev2_Originality_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev2_Originality"
+                  FieldName: ="Rev2_Originality"
+                  Order: =22
+                  Text: =ThisItem.Rev2_Originality
+            - Rev2_O_Comment_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev2_O_Comment"
+                  FieldName: ="Rev2_O_Comment"
+                  Order: =21
+                  Text: =ThisItem.Rev2_O_Comment
+            - Rev1_Significance_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev1_Significance"
+                  FieldName: ="Rev1_Significance"
+                  Order: =20
+                  Text: =ThisItem.Rev1_Significance
+            - Rev1_S_Comment_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev1_S_Comment"
+                  FieldName: ="Rev1_S_Comment"
+                  Order: =19
+                  Text: =ThisItem.Rev1_S_Comment
+            - Rev1_Rigour_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev1_Rigour"
+                  FieldName: ="Rev1_Rigour"
+                  Order: =18
+                  Text: =ThisItem.Rev1_Rigour
+            - Rev1_Rating_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev1_Rating"
+                  FieldName: ="Rev1_Rating"
+                  Order: =17
+                  Text: =ThisItem.Rev1_Rating
+            - Rev1_R_Comment_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev1_R_Comment"
+                  FieldName: ="Rev1_R_Comment"
+                  Order: =16
+                  Text: =ThisItem.Rev1_R_Comment
+            - Rev1_Originality_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev1_Originality"
+                  FieldName: ="Rev1_Originality"
+                  Order: =15
+                  Text: =ThisItem.Rev1_Originality
+            - Rev1_O_Comment_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Rev1_O_Comment"
+                  FieldName: ="Rev1_O_Comment"
+                  Order: =14
+                  Text: =ThisItem.Rev1_O_Comment
+            - Panel_Summary_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Panel_Summary"
+                  FieldName: ="Panel_Summary"
+                  Order: =13
+                  Text: =ThisItem.Panel_Summary
+            - Overall_Rating_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Overall_Rating"
+                  FieldName: ="Overall_Rating"
+                  Order: =12
+                  Text: =ThisItem.Overall_Rating
+            - Justification_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Justification"
+                  FieldName: ="Justification"
+                  Order: =11
+                  Text: =ThisItem.Justification
+            - Ext_S_Comment_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Ext_S_Comment"
+                  FieldName: ="Ext_S_Comment"
+                  Order: =10
+                  Text: =ThisItem.Ext_S_Comment
+            - Ext_R_Comment_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Ext_R_Comment"
+                  FieldName: ="Ext_R_Comment"
+                  Order: =9
+                  Text: =ThisItem.Ext_R_Comment
+            - Ext_O_Comment_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Ext_O_Comment"
+                  FieldName: ="Ext_O_Comment"
+                  Order: =8
+                  Text: =ThisItem.Ext_O_Comment
+            - Full_Name5_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Full_Name5"
+                  FieldName: ="Full_Name5"
+                  Order: =7
+                  Text: =ThisItem.Full_Name5
+            - Full_Name4_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Full_Name4"
+                  FieldName: ="Full_Name4"
+                  Order: =6
+                  Text: =ThisItem.Full_Name4
+            - Full_Name3_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Full_Name3"
+                  FieldName: ="Full_Name3"
+                  Order: =5
+                  Text: =ThisItem.Full_Name3
+            - Full_Name2_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Full_Name2"
+                  FieldName: ="Full_Name2"
+                  Order: =4
+                  Text: =ThisItem.Full_Name2
+            - Full_Name_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Full_Name"
+                  FieldName: ="Full_Name"
+                  Order: =3
+                  Text: =ThisItem.Full_Name
+            - Date_Accepted_Column1:
+                Control: DataTableColumn@1.0.1
+                Variant: Textual
+                IsLocked: true
+                Properties:
+                  FieldDisplayName: ="Date_Accepted"
+                  FieldName: ="Date_Accepted"
+                  Order: =2
+                  Text: =ThisItem.Date_Accepted
+      - Rectangle1_1:
+          Control: Rectangle@2.3.0
+          Group: GrpHome_1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            BorderThickness: =0.1
+            Fill: =RGBA(246,251,254,1)
+            Height: =750
+            Width: =1347
+            X: =12
+            Y: =10
+      - Image1_6:
+          Control: Image@2.2.3
+          Group: GrpHome_1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            BorderThickness: =0.5
+            Image: |-
+              =If(
+                  !VarImpersonateIMG,
+                  User().Image,
+                  If(
+                      Office365Users.UserPhotoMetadata(
+                          First(
+                              Filter(
+                                  Office365Users.SearchUser(
+                                      {
+                                          searchTerm: VarUser,
+                                          top: 3
+                                      }
+                                  ),
+                                  !StartsWith(
+                                      UserPrincipalName,
+                                      "st"
+                                  )
+                              )
+                          ).Mail
+                      ).HasPhoto,
+                      Office365Users.UserPhoto(
+                          First(
+                              Filter(
+                                  Office365Users.SearchUser(
+                                      {
+                                          searchTerm: VarUser,
+                                          top: 3
+                                      }
+                                  ),
+                                  !StartsWith(
+                                      UserPrincipalName,
+                                      "st"
+                                  )
+                              )
+                          ).Mail
+                      ),
+                      people
+                  )
+              )
+            RadiusBottomLeft: =100
+            RadiusBottomRight: =100
+            RadiusTopRight: =100
+            X: =12
+            Y: =10
+      - Rectangle8_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(237, 237, 237, 1)
+            BorderThickness: =0.5
+            Fill: =RGBA(0, 36, 71, 1)
+            Height: =51
+            Width: =148
+            X: =152
+            Y: =39
+      - Gallery2_4:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Group: GrpPub_1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            DelayItemLoading: =false
+            Fill: =Color.LightGoldenRodYellow
+            Height: =521
+            Items: =CollPub_Selected2
+            LoadingSpinner: =LoadingSpinner.None
+            ShowScrollbar: =false
+            TemplateSize: =516
+            Visible: |-
+              =//If("Publications" in CollTopMenu_Selected.Title,true,false)
+              true
+            Width: =862
+            X: =432
+            Y: =213
+          Children:
+            - HtmlText1_5:
+                Control: HtmlViewer@2.1.0
+                Properties:
+                  DisabledBorderColor: =RGBA(56, 56, 56, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =144
+                  HtmlText: |-
+                    ="<div style='margin:5px 5px;width:780px;height:110px;background-color:white#;box-shadow:0 2px 1px 1px  #aaa​; border-radius:5px'> <p style='margin-left:10px align=left'></p></div> "
+                  OnSelect: =Select(Parent)
+                  Width: =808
+                  X: =40
+            - HtmlText1_6:
+                Control: HtmlViewer@2.1.0
+                Properties:
+                  DisabledBorderColor: =RGBA(56, 56, 56, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =384
+                  HtmlText: |-
+                    ="<div style='margin:10px 5px;width:780px;height:345px;background-color:white#;box-shadow:0 2px 1px 1px  #ccc; border-radius:5px'> </div> "
+                  OnSelect: =Select(Parent)
+                  Width: =824
+                  X: =28
+                  Y: =132
+            - HtmlText1_2:
+                Control: HtmlViewer@2.1.0
+                Properties:
+                  DisabledBorderColor: =RGBA(56, 56, 56, 1)
+                  Fill: =Color.White
+                  Font: =Font.'Open Sans'
+                  Height: =337
+                  HtmlText: |-
+                    ="<h3>Reviewer 1:</h3><p style=margin-left:10px  align:left><font size=2px><b>Originality:</b> "&ThisItem.Rev1_O_Comment&"<br>"&"<b>Significance: </b>"&ThisItem.Rev1_S_Comment&"<br>"&"<b>Rigour: </b>"&ThisItem.Rev1_R_Comment&"</font></p>
+                    <h3>Reviewer 2:</h3><p style=margin-left:10px  align:left><font size=2px><b>Originality:</b> "&ThisItem.Rev2_O_Comment&"<br>"&"<b>Significance: </b>"&ThisItem.Rev2_S_Comment&"<br>"&"<b>Rigour: </b>"&ThisItem.Rev2_R_Comment&"</font></p>
+                    <h3>Ext. Review:</h3><p style=margin-left:10px  align:left><font size=2px><b>Originality:</b> "&ThisItem.Ext_O_Comment&"<br>"&"<b>Significance: </b>"&ThisItem.Ext_S_Comment&"<br>"&"<b>Rigour: </b>"&ThisItem.Ext_R_Comment&"</font></p>
+                    <h3>Panel Summary:</h3><p style=margin-left:10px  align:left><font size=2px>"& ThisItem.Panel_Summary &"</font></p>
+                    <h3>Self-assessment Summary:</h3><p style=margin-left:10px  align:left><font size=2px>"& ThisItem.Justification &"</font></p>"
+                  OnSelect: =Select(Parent)
+                  Visible: =If(!IsBlank(ThisItem.Overall_Rating),true,false)
+                  Width: =788
+                  X: =40
+                  Y: =155
+            - HtmlText5:
+                Control: HtmlViewer@2.1.0
+                Properties:
+                  DisabledBorderColor: =RGBA(56, 56, 56, 1)
+                  Fill: =Color.White
+                  Font: =Font.'Open Sans'
+                  Height: =111
+                  HtmlText: ="<p style=margin-left:10px  align:left><font size=2px>"&ThisItem.Title1&"</p>"
+                  OnSelect: =Select(Parent)
+                  Width: =780
+                  X: =48
+                  Y: =21
+      - Button4_6:
+          Control: Classic/Button@2.2.0
+          Group: GrpPub_1
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            BorderThickness: =0
+            Color: =RGBA(0, 0, 0, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =If(!VarViewPublication,Color.LightGoldenRodYellow,RGBA(236, 236, 190, 0.9))
+            FocusedBorderThickness: =0
+            Font: =Font.'Segoe UI'
+            Height: =35
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =Color.Black
+            HoverFill: =Color.LightGoldenRodYellow
+            OnSelect: =UpdateContext({VarViewPublication:false})
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =15
+            RadiusTopRight: =15
+            Text: =If(Year(First(CollPub_Selected2.Date_Accepted).Date_Accepted)=1900,"Paper","Publication accepted "&Text(First(CollPub_Selected2.Date_Accepted).Date_Accepted,"[$-en-GB]d mmm yyyy"))
+            Visible: |-
+              =//If("Publications" in CollTopMenu_Selected.Title,true,false)
+              true
+            Width: =472
+            X: =490
+            Y: =178
+      - Button4_7:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            BorderThickness: =0
+            Color: =RGBA(0, 0, 0, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            DisplayMode: |-
+              =If(Self.Text="Panel rating: Pending",DisplayMode.View,DisplayMode.Edit)
+            Fill: =If(VarViewPublication,Color.LightGoldenRodYellow,RGBA(236, 236, 190, 0.9))
+            FocusedBorderThickness: =0
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Normal
+            Height: =35
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =Color.Black
+            HoverFill: =Color.LightGoldenRodYellow
+            OnSelect: =UpdateContext({VarViewPublication:true})
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =15
+            RadiusTopRight: =15
+            Text: |-
+              ="Panel rating: " & If(
+                  IsBlank(First(CollPub_Selected2.Overall_Rating).Overall_Rating),
+                  "Pending",
+                  LookUp(TableLookup,Value = First(CollPub_Selected2.Overall_Rating).Overall_Rating).Label
+              )
+            Visible: |-
+              =//If("Publications" in CollTopMenu_Selected.Title,true,false)
+              true
+            Width: =276
+            X: =1018
+            Y: =178
+      - Rectangle2_1:
+          Control: Rectangle@2.3.0
+          Group: GrpImpersonate_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =RGBA(0, 0, 0, 1)
+            Height: =326
+            Visible: =VarImpersonateVis
+            Width: =578
+            X: =459
+            Y: =201
+      - TextInput1_1:
+          Control: Classic/TextInput@2.3.2
+          Group: GrpImpersonate_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(237, 237, 237, 1)
+            Mode: =TextMode.Password
+            Visible: =VarImpersonateVis
+            Width: =436
+            X: =526
+            Y: =284
+      - Label6_2:
+          Control: Label@2.5.1
+          Group: GrpImpersonate_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            Text: ="Admin password:"
+            Visible: =VarImpersonateVis
+            Width: =238
+            X: =526
+            Y: =232
+      - Button2_4:
+          Control: Classic/Button@2.2.0
+          Group: GrpImpersonate_1
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(0, 0, 0, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(116, 116, 116, 1)
+            OnSelect: |-
+              =If(
+                  TextInput1_1.Text = "Password1!",
+                  Set(
+                      VarUser,
+                      ComboBox1_1.Selected.DisplayName
+                  );
+                  Set(
+                      VarFullUser,
+                      First(
+                          Office365Users.SearchUser(
+                              {
+                                  searchTerm: VarUser,
+                                  top: 1
+                              }
+                          )
+                      )
+                  );
+                  Set(
+                      varCollREF,
+                      'AppPubs-Fetch'.Run(VarUser).collref
+                  );
+                  ClearCollect(
+                      NewCollPeopleREFbase,
+                      Table(
+                          ForAll(
+                              ParseJSON(varCollREF),
+                              {
+                                  Date_Accepted: DateValue(ThisRecord.Date_Accepted),
+                                  Full_Name: Text(ThisRecord.Full_Name),
+                                  Full_Name2: Text(ThisRecord.Full_Name2),
+                                  Full_Name3: Text(ThisRecord.Full_Name3),
+                                  Full_Name4: Text(ThisRecord.Full_Name4),
+                                  Full_Name5: Text(ThisRecord.Full_Name5),
+                                  Overall_Rating: Value(ThisRecord.Overall_Rating),
+                                  Rev1_Rating: Value(ThisRecord.Rev1_Rating),
+                                  Rev2_Rating: Value(ThisRecord.Rev2_Rating),
+                                  Rev1_Originality: Value(ThisRecord.Rev1_Originality),
+                                  Rev2_Originality: Value(ThisRecord.Rev2_Originality),
+                                  Rev1_Significance: Value(ThisRecord.Rev1_Significance),
+                                  Rev2_Significance: Value(ThisRecord.Rev2_Significance),
+                                  Rev1_Rigour: Value(ThisRecord.Rev1_Rigour),
+                                  Rev2_Rigour: Value(ThisRecord.Rev2_Rigour),
+                                  Title1: Text(ThisRecord.Title1),
+                                  Rev1_O_Comment: Text(ThisRecord.Rev1_O_Comment),
+                                  Rev2_O_Comment: Text(ThisRecord.Rev2_O_Comment),
+                                  Ext_O_Comment: Text(ThisRecord.Ext_O_Comment),
+                                  Rev1_S_Comment: Text(ThisRecord.Rev1_S_Comment),
+                                  Rev2_S_Comment: Text(ThisRecord.Rev2_S_Comment),
+                                  Ext_S_Comment: Text(ThisRecord.Ext_S_Comment),
+                                  Rev1_R_Comment: Text(ThisRecord.Rev1_R_Comment),
+                                  Rev2_R_Comment: Text(ThisRecord.Rev2_R_Comment),
+                                  Ext_R_Comment: Text(ThisRecord.Ext_R_Comment),
+                                  Panel_Summary: Text(ThisRecord.Panel_Summary),
+                                  Justification: Text(ThisRecord.Justification),
+                                  Self_Rating: Value(ThisRecord.Self_Rating),
+                                  Self_O: Value(ThisRecord.Self_O),
+                                  Self_S: Value(ThisRecord.Self_S),
+                                  Self_R: Value(ThisRecord.Self_R),
+                                  Ext_Rating: Value(ThisRecord.Ext_Rating),
+                                  Ext_O: Value(ThisRecord.Ext_O),
+                                  Ext_S: Value(ThisRecord.Ext_S),
+                                  Ext_R: Value(ThisRecord.Ext_R)
+                              }
+                          )
+                      )
+                  );
+                  ClearCollect(
+                      CollPeopleREFbase2,
+                      AddColumns(
+                          NewCollPeopleREFbase,
+                          WhichAuthor,
+                          If(
+                              VarUser = Full_Name,
+                              "First Met Author",
+                              VarUser = Full_Name2,
+                              "Second Met Author",
+                              VarUser = Full_Name3,
+                              "Third Met Author",
+                              VarUser = Full_Name4,
+                              "Fourth Met Author",
+                              VarUser = Full_Name5,
+                              "Fifth Met Author"
+                          )
+                      )
+                  );
+                  ClearCollect(
+                      CollPub2,
+                      Sort(
+                          CollPeopleREFbase2,
+                          "Acceptance_Date",
+                          SortOrder.Descending
+                      )
+                  );
+                  UpdateContext({VarImpersonateVis: false});
+                  Set(
+                      VarImpersonateIMG,
+                      true
+                  ),
+                  Notify(
+                      "Incorrect password",
+                      NotificationType.Error
+                  )
+              )
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: ="Log in"
+            Visible: =VarImpersonateVis
+            X: =546
+            Y: =459
+      - Button2_5:
+          Control: Classic/Button@2.2.0
+          Group: GrpImpersonate_1
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(0, 0, 0, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(116, 116, 116, 1)
+            OnSelect: =UpdateContext({VarImpersonate:false,VarImpersonateVis:false})
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: ="Reset"
+            Visible: =VarImpersonateVis
+            X: =762
+            Y: =459
+      - ComboBox1_1:
+          Control: Classic/ComboBox@2.4.0
+          Group: GrpImpersonate_1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            ChevronBackground: =RGBA(0, 51, 102, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(0, 51, 102, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            DisplayFields: =["DisplayName","JobTitle"]
+            Font: =Font.'Open Sans'
+            HoverFill: =RGBA(153, 205, 255, 1)
+            InputTextPlaceholder: ="Type surname to search"
+            Items: =Office365Users.SearchUser({searchTerm:ComboBox1_1.SearchText,top:5})
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 89, 178, 1)
+            SearchFields: =["DisplayName"]
+            SelectMultiple: =false
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(0, 51, 102, 1)
+            Visible: =VarImpersonateVis
+            Width: =436
+            X: =526
+            Y: =380
+      - Label6_3:
+          Control: Label@2.5.1
+          Group: GrpImpersonate_1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            Text: ="Impersonate user:"
+            Visible: =VarImpersonateVis
+            Width: =238
+            X: =526
+            Y: =335
+      - Rectangle8:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(149, 149, 149, 1)
+            BorderThickness: =0.5
+            Fill: =RGBA(241, 241, 241, 1)
+            Height: =51
+            Width: =148
+            X: =155
+            Y: =35
+      - Label4:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Lighter
+            Size: =12
+            Text: ="Submit a new publication"
+            X: =197
+            Y: =39
+      - Icon5:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Color: =RGBA(0, 89, 178, 1)
+            Height: =40
+            Icon: =Icon.DockCheckProperties
+            OnSelect: =Navigate(Pipeline)
+            Width: =42
+            X: =155
+            Y: =39
+      - Rectangle9:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =Color.LightGoldenRodYellow
+            Height: =518
+            Visible: =VarViewPublication
+            Width: =864
+            X: =430
+            Y: =216
+      - Label9:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Italic: =true
+            Text: ="Reviewer 1:"
+            Underline: =true
+            Visible: =VarViewPublication
+            X: =526
+            Y: =256
+      - Label9_1:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Italic: =true
+            Text: ="Reviewer 2:"
+            Underline: =true
+            Visible: =VarViewPublication
+            X: =526
+            Y: =436
+      - Label9_2:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Text: ="Originality:"
+            Visible: =VarViewPublication
+            Width: =115
+            X: =558
+            Y: =301
+      - Label9_3:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Text: ="Significance:"
+            Visible: =VarViewPublication
+            Width: =115
+            X: =558
+            Y: =346
+      - Label9_4:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Text: ="Rigour:"
+            Visible: =VarViewPublication
+            Width: =115
+            X: =558
+            Y: =391
+      - Label9_5:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Text: ="Originality:"
+            Visible: =VarViewPublication
+            Width: =115
+            X: =558
+            Y: =481
+      - Label9_6:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Text: ="Significance:"
+            Visible: =VarViewPublication
+            Width: =115
+            X: =558
+            Y: =526
+      - Label9_7:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Text: ="Rigour:"
+            Visible: =VarViewPublication
+            Width: =115
+            X: =558
+            Y: =572
+      - Label10:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(250, 250, 250, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Rev1_Rating).Rev1_Rating).Label
+            Visible: =VarViewPublication
+            Width: =63
+            X: =634
+            Y: =254
+      - Label10_1:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(250, 250, 250, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Rev2_Rating).Rev2_Rating).Label
+            Visible: =VarViewPublication
+            Width: =63
+            X: =634
+            Y: =436
+      - Label10_2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =11
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Rev1_Originality).Rev1_Originality).Label
+            Visible: =VarViewPublication
+            Width: =35
+            X: =673
+            Y: =301
+      - Label10_3:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =11
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Rev1_Significance).Rev1_Significance).Label
+            Visible: =VarViewPublication
+            Width: =35
+            X: =673
+            Y: =346
+      - Label10_4:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =11
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Rev1_Rigour).Rev1_Rigour).Label
+            Visible: =VarViewPublication
+            Width: =35
+            X: =673
+            Y: =391
+      - Label10_5:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =11
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Rev2_Originality).Rev2_Originality).Label
+            Visible: =VarViewPublication
+            Width: =35
+            X: =673
+            Y: =487
+      - Label10_6:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =11
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Rev2_Significance).Rev2_Significance).Label
+            Visible: =VarViewPublication
+            Width: =35
+            X: =673
+            Y: =532
+      - Label10_7:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =11
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Rev2_Rigour).Rev2_Rigour).Label
+            Visible: =VarViewPublication
+            Width: =35
+            X: =673
+            Y: =577
+      - TextInput2:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Default: =""
+            Font: =Font.'Open Sans'
+            Height: =34
+            HoverBorderColor: =RGBA(0, 89, 178, 1)
+            HoverFill: =RGBA(153, 205, 255, 1)
+            Visible: =//PdfViewer1.Visible
+            Width: =171
+            X: =473
+            Y: =652
+      - Label9_8:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Size: =12
+            Text: ="Search publication:"
+            Visible: =//PdfViewer1.Visible
+            Width: =171
+            X: =473
+            Y: =612
+      - Icon8:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Color: =RGBA(0, 89, 178, 1)
+            Height: =203
+            Icon: =Icon.DocumentPDF
+            Visible: |-
+              =//VarViewPublication
+              false
+            Width: =146
+            X: =903
+            Y: =301
+      - Label45_6:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            OnSelect: =
+            Text: ="PDF not available"
+            Visible: |-
+              =//VarViewPublication
+              false
+            Width: =220
+            X: =861
+            Y: =490
+      - Image14_2:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Height: =25
+            Image: |-
+              ="data:image/svg+xml;utf8, " & EncodeUrl("<svg id='erm91vbt71p1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 233 157' shape-rendering='geometricPrecision' text-rendering='geometricPrecision'><style><![CDATA[#erm91vbt71p4_tr {animation: erm91vbt71p4_tr__tr 3000ms linear 1 normal forwards}@keyframes erm91vbt71p4_tr__tr { 0% {transform: translate(624.500000px,815.500000px) rotate(0deg);animation-timing-function: cubic-bezier(0.865000,0.205000,1,1)} 8.666667% {transform: translate(624.500000px,815.500000px) rotate(0deg);animation-timing-function: cubic-bezier(0.870000,-0.035000,1,1)} 95.333333% {transform: translate(624.500000px,815.500000px) rotate(1800deg)} 100% {transform: translate(624.500000px,815.500000px) rotate(1800deg)} }]]></style><g id='erm91vbt71p2' transform='matrix(0.10000000000000 0 0 -0.10000000000000 0 157)'><path id='erm91vbt71p3' d='M0,785L0,0L1165,0L2330,0L2330,785L2330,1570L1165,1570L0,1570L0,785ZM2290,785L2290,50L1165,50L40,50L40,785L40,1520L1165,1520L2290,1520L2290,785Z' fill='rgb(0,0,0)' stroke='none' stroke-width='1'/><g id='erm91vbt71p4_tr' transform='translate(624.500000,815.500000) rotate(0)'><path id='erm91vbt71p4' d='M340,816L340,430L400,430L459,430L462,588L465,745L528,745L591,745L674,590L756,435L832,432L909,429L819,591C734,746,726,769,762,770C779,770,833,827,852,864C868,893,874,924,874,971C874,1061,842,1123,775,1165L727,1195L533,1198L340,1202L340,816ZM693,1068C723,1053,737,1031,745,993C752,954,730,896,702,881C690,875,632,870,571,870L460,870L460,968C460,1022,463,1070,467,1073C478,1085,670,1081,693,1068Z' transform='translate(-624.500000,-815.500000)' fill='rgb(0,0,0)' stroke='none' stroke-width='1'/></g><path id='erm91vbt71p5' d='M1194,1181C1145,1159,1114,1121,1099,1066C1084,1013,1093,913,1115,870C1126,848,1129,835,1122,832C1096,824,1058,785,1038,747C1010,693,1009,591,1035,540C1078,454,1132,426,1250,426C1320,426,1345,431,1392,452L1448,478L1471,454C1491,433,1502,430,1568,430L1642,430L1582,496L1522,561L1546,614C1559,644,1573,699,1578,743L1586,820L1529,820C1465,820,1469,826,1455,718C1452,692,1445,668,1441,666C1430,659,1302,792,1263,850C1201,943,1192,1024,1239,1071C1293,1125,1367,1100,1379,1024L1385,985L1443,982C1511,978,1518,988,1501,1057C1485,1120,1455,1159,1406,1181C1351,1206,1249,1206,1194,1181ZM1278,658L1369,565L1342,551C1302,529,1214,533,1182,557C1126,598,1117,668,1161,724C1172,738,1183,750,1184,750C1186,750,1228,708,1278,658Z' fill='rgb(0,0,0)' stroke='none' stroke-width='1'/><path id='erm91vbt71p6' d='M1740,815L1740,430L1800,430L1860,430L1860,815L1860,1200L1800,1200L1740,1200L1740,815Z' fill='rgb(0,0,0)' stroke='none' stroke-width='1'/></g></svg>")
+            Width: =36
+            X: =1318
+            Y: =90
+      - Gallery11_6:
+          Control: Gallery@2.15.0
+          Variant: VariableHeight
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            DelayItemLoading: =false
+            Fill: =RGBA(246,251,254,1)
+            FocusedBorderThickness: =0
+            Height: =489
+            Items: =Sort(CollPub2,Date_Accepted,SortOrder.Descending)
+            LoadingSpinner: =LoadingSpinner.None
+            ShowNavigation: =true
+            ShowScrollbar: =false
+            TemplateSize: =220
+            Visible: |-
+              =//If("Publications" in CollTopMenu_Selected.Title,true,false)
+              true
+            Width: =375
+            X: =38
+            Y: =252
+          Children:
+            - Rectangle6_10:
+                Control: Rectangle@2.3.0
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =If(ThisItem in CollPub_Selected2,Color.DarkCyan,RGBA(230, 230, 230, 1))
+                  Height: =Body3_10.Y+Body3_10.Height
+                  OnSelect: =
+                  Width: =287
+            - Body3_10:
+                Control: Label@2.5.1
+                Properties:
+                  AutoHeight: =true
+                  BorderColor: =RGBA(0, 0, 0, 1)
+                  Color: =If(ThisItem in CollPub_Selected2,Color.White,RGBA(0, 0, 0, 1))
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Lighter
+                  Height: =102
+                  OnSelect: =Select(Parent)
+                  Overflow: =Overflow.Scroll
+                  PaddingBottom: =10
+                  PaddingTop: =0
+                  Size: =10
+                  Text: =ThisItem.Title1
+                  VerticalAlign: =VerticalAlign.Top
+                  Width: =286
+                  Y: =42
+            - Label33_10:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Fill: =Color.LightGoldenRodYellow
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =30
+                  OnSelect: =Select(Parent)
+                  Size: =12
+                  Text: =If(Year(ThisItem.Date_Accepted)=1900,"Paper",Text(ThisItem.Date_Accepted,"[$-en-GB]yyyy"))
+                  Width: =117
+            - Icon2_10:
+                Control: Classic/Icon@2.5.0
+                Properties:
+                  BorderColor: =RGBA(0, 89, 178, 1)
+                  Color: =RGBA(0, 89, 178, 1)
+                  Height: =20
+                  Icon: =Icon.NextArrow
+                  OnSelect: =ClearCollect(CollPub_Selected2,ThisItem)
+                  Visible: =If(ThisItem in CollPub_Selected2,false,true)
+                  Width: =20
+                  X: =261
+                  Y: =10
+            - Label42:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  AutoHeight: =true
+                  BorderColor: =RGBA(0, 89, 178, 1)
+                  BorderStyle: =BorderStyle.Dashed
+                  BorderThickness: =1
+                  Fill: =RGBA(255, 255, 255, 0.89)
+                  Font: =Font.'Lato Light'
+                  Height: =32
+                  OnSelect: =Select(Parent)
+                  Size: =12
+                  Text: |-
+                    =Substitute(
+                        Left(
+                            ThisItem.Full_Name,
+                            Find(
+                                ",",
+                                ThisItem.Full_Name
+                            ) + 2
+                        ),
+                        ", ",
+                        " "
+                    ) & If(
+                        !IsBlank(ThisItem.Full_Name2),
+                        Char(10) & Substitute(
+                            Left(
+                                ThisItem.Full_Name2,
+                                Find(
+                                    ",",
+                                    ThisItem.Full_Name2
+                                ) + 2
+                            ),
+                            ", ",
+                            " "
+                        )
+                    ) & If(
+                        !IsBlank(ThisItem.Full_Name3),
+                        Char(10) & Substitute(
+                            Left(
+                                ThisItem.Full_Name3,
+                                Find(
+                                    ",",
+                                    ThisItem.Full_Name3
+                                ) + 2
+                            ),
+                            ", ",
+                            " "
+                        )
+                    ) & If(
+                        !IsBlank(ThisItem.Full_Name4),
+                        Char(10) & Substitute(
+                            Left(
+                                ThisItem.Full_Name4,
+                                Find(
+                                    ",",
+                                    ThisItem.Full_Name4
+                                ) + 2
+                            ),
+                            ", ",
+                            " "
+                        )
+                    ) & If(
+                        !IsBlank(ThisItem.Full_Name5),
+                        Char(10) & Substitute(
+                            Left(
+                                ThisItem.Full_Name5,
+                                Find(
+                                    ",",
+                                    ThisItem.Full_Name5
+                                ) + 2
+                            ),
+                            ", ",
+                            " "
+                        )
+                    )
+                  Width: =100
+                  X: =261
+                  Y: =Rectangle6_10.Height-10
+            - Rating1:
+                Control: Rating@2.1.0
+                Properties:
+                  BorderColor: =RGBA(0, 89, 178, 1)
+                  Default: =LookUp(TableStar,Value = ThisItem.Overall_Rating).Label
+                  DisplayMode: =DisplayMode.View
+                  Height: =14
+                  Max: =4
+                  OnSelect: =Select(Parent)
+                  RatingFill: =RGBA(255, 191, 0, 1)
+                  Visible: =If(ThisItem.Overall_Rating=0 || IsBlank(ThisItem.Overall_Rating),false,true)
+                  Width: =82
+                  X: =129
+                  Y: =8
+      - Image7:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Height: =37
+            Image: =unpaywall
+            OnSelect: =
+            Visible: =//If(IsBlank(First(CollPub_Selected.DOI).DOI),false,true)
+            Width: =31
+            X: =402
+            Y: =699
+      - Label4_1:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Italic: =true
+            Size: =12
+            Text: |-
+              ="Displaying: "&CountRows(Gallery11_6.AllItems)
+            X: =138
+            Y: =207
+      - Rectangle8_2:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(237, 237, 237, 1)
+            BorderThickness: =0.5
+            Fill: =RGBA(0, 36, 71, 1)
+            Height: =51
+            Visible: =false
+            Width: =148
+            X: =206
+            Y: =151
+      - Rectangle8_3:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(149, 149, 149, 1)
+            BorderThickness: =0.5
+            Fill: =RGBA(241, 241, 241, 1)
+            Height: =51
+            Visible: =false
+            Width: =148
+            X: =209
+            Y: =147
+      - Label4_2:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Lighter
+            Size: =12
+            Text: ="Receive by email"
+            Visible: =false
+            Width: =88
+            X: =259
+            Y: =151
+      - Icon5_1:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Color: =RGBA(0, 89, 178, 1)
+            Height: =40
+            Icon: =Icon.Mail
+            OnSelect: =
+            Visible: =false
+            Width: =42
+            X: =214
+            Y: =151
+      - Label9_9:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Italic: =true
+            Text: ="Self-assessed:"
+            Underline: =true
+            Visible: =VarViewPublication
+            X: =733
+            Y: =368
+      - Label9_10:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Text: ="Originality:"
+            Visible: =VarViewPublication
+            Width: =115
+            X: =775
+            Y: =413
+      - Label9_11:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Text: ="Significance:"
+            Visible: =VarViewPublication
+            Width: =115
+            X: =775
+            Y: =458
+      - Label9_12:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Text: ="Rigour:"
+            Visible: =VarViewPublication
+            Width: =115
+            X: =775
+            Y: =503
+      - Label10_8:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(250, 250, 250, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Self_Rating).Self_Rating).Label
+            Visible: =VarViewPublication
+            Width: =63
+            X: =851
+            Y: =366
+      - Label10_9:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =11
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Self_O).Self_O).Label
+            Visible: =VarViewPublication
+            Width: =35
+            X: =890
+            Y: =413
+      - Label10_10:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =11
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Self_S).Self_S).Label
+            Visible: =VarViewPublication
+            Width: =35
+            X: =890
+            Y: =458
+      - Label10_11:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =11
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Self_R).Self_R).Label
+            Visible: =VarViewPublication
+            Width: =35
+            X: =890
+            Y: =503
+      - Icon1_2:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Color: =RGBA(0, 89, 178, 1)
+            Height: =36
+            Icon: =Icon.Settings
+            OnSelect: =UpdateContext({VarImpersonateVis:true})
+            Width: =24
+            X: =1323
+            Y: =14
+      - Label9_13:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Italic: =true
+            Text: ="Ext. Review:"
+            Underline: =true
+            Visible: =VarViewPublication
+            X: =968
+            Y: =365
+      - Label9_14:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Text: ="Originality:"
+            Visible: =VarViewPublication
+            Width: =115
+            X: =1000
+            Y: =410
+      - Label9_15:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Text: ="Significance:"
+            Visible: =VarViewPublication
+            Width: =115
+            X: =1000
+            Y: =455
+      - Label9_16:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Text: ="Rigour:"
+            Visible: =VarViewPublication
+            Width: =115
+            X: =1000
+            Y: =501
+      - Label10_12:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(250, 250, 250, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Ext_Rating).Ext_Rating).Label
+            Visible: =VarViewPublication
+            Width: =63
+            X: =1076
+            Y: =365
+      - Label10_13:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =11
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Ext_O).Ext_O).Label
+            Visible: =VarViewPublication
+            Width: =35
+            X: =1115
+            Y: =416
+      - Label10_14:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =11
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Ext_S).Ext_S).Label
+            Visible: =VarViewPublication
+            Width: =35
+            X: =1115
+            Y: =461
+      - Label10_15:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            Size: =11
+            Text: =LookUp(TableLookup,Value = First(CollPub_Selected2.Ext_R).Ext_R).Label
+            Visible: =VarViewPublication
+            Width: =35
+            X: =1115
+            Y: =506

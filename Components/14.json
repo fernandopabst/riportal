@@ -1,0 +1,740 @@
+{
+  "TopParent": {
+    "Type": "ControlInfo",
+    "Name": "ShadowBox",
+    "Template": {
+      "Id": "http://microsoft.com/appmagic/Component",
+      "Version": "637671124873010608",
+      "LastModifiedTimestamp": "638948103397748252",
+      "Name": "58da188b38334d5ab83473498fc3647c",
+      "FirstParty": true,
+      "IsPremiumPcfControl": false,
+      "IsCustomGroupControlTemplate": false,
+      "CustomGroupControlTemplateName": "",
+      "IsComponentDefinition": true,
+      "CustomProperties": [
+        {
+          "Name": "ShadowOffsetX",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Number\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Number",
+          "Hidden": false,
+          "DisplayName": "ShadowOffsetX",
+          "Tooltip": "Horizontal offset for the shadow (in pixels)"
+        },
+        {
+          "Name": "ShadowOffsetY",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Number\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Number",
+          "Hidden": false,
+          "DisplayName": "ShadowOffsetY",
+          "Tooltip": "Vertical offset for the shadow (in pixels)"
+        },
+        {
+          "Name": "ShadowBlur",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Number\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Number",
+          "Hidden": false,
+          "DisplayName": "ShadowBlur",
+          "Tooltip": "Blur value for the shadow (integer; a big value shrinks the inner box)"
+        },
+        {
+          "Name": "ShadowColor",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"String\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "String",
+          "Hidden": false,
+          "DisplayName": "ShadowColor",
+          "Tooltip": "Color for the shadow (value can be: color name, #rrggbb or rgb(rr,gg,bb))"
+        },
+        {
+          "Name": "ShadowOpacity",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Number\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Number",
+          "Hidden": false,
+          "DisplayName": "ShadowOpacity",
+          "Tooltip": "Opacity for the shadow (from 0 to 1)"
+        },
+        {
+          "Name": "BoxFill",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"String\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "String",
+          "Hidden": false,
+          "DisplayName": "BoxFill",
+          "Tooltip": "Fill color for the inner box (value can be: color name, #rrggbb or rgb(rr,gg,bb))"
+        },
+        {
+          "Name": "BoxOpacity",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Number\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Number",
+          "Hidden": false,
+          "DisplayName": "BoxOpacity",
+          "Tooltip": "Opacity for the inner box (from 0 to 1)"
+        },
+        {
+          "Name": "BoxBorderWidth",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Number\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Number",
+          "Hidden": false,
+          "DisplayName": "BoxBorderWidth",
+          "Tooltip": "Border width for the inner box (in pixels)"
+        },
+        {
+          "Name": "BoxBorderColor",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"String\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "String",
+          "Hidden": false,
+          "DisplayName": "BoxBorderColor",
+          "Tooltip": "Border color for the inner box (value can be: color name, #rrggbb or rgb(rr,gg,bb))"
+        },
+        {
+          "Name": "ShowEdge",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Boolean\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Boolean",
+          "Hidden": false,
+          "DisplayName": "ShowEdge",
+          "Tooltip": "Show a coloured edge inside the inner box"
+        },
+        {
+          "Name": "EdgePosition",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"String\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "String",
+          "Hidden": false,
+          "DisplayName": "EdgePosition",
+          "Tooltip": "Position of the inner box edge (top, right, bottom or left)"
+        },
+        {
+          "Name": "EdgeWidth",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Number\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Number",
+          "Hidden": false,
+          "DisplayName": "EdgeWidth",
+          "Tooltip": "Width of the inner box edge (in pixels)"
+        },
+        {
+          "Name": "EdgePadding",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Number\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Number",
+          "Hidden": false,
+          "DisplayName": "EdgePadding",
+          "Tooltip": "Padding for the inner box edge (in pixels)"
+        },
+        {
+          "Name": "EdgeColor",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"String\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "String",
+          "Hidden": false,
+          "DisplayName": "EdgeColor",
+          "Tooltip": "Color for the inner box edge (value can be: color name, #rrggbb or rgb(rr,gg,bb))"
+        },
+        {
+          "Name": "MarginLeft",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Number\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Number",
+          "Hidden": true,
+          "DisplayName": "MarginLeft",
+          "Tooltip": "Margin between the left border of the component and the left border of the inner box (coloured edge is ignored)"
+        },
+        {
+          "Name": "MarginTop",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Number\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Number",
+          "Hidden": true,
+          "DisplayName": "MarginTop",
+          "Tooltip": "Margin between the top border of the component and the top border of the inner box (coloured edge is ignored)"
+        },
+        {
+          "Name": "MarginRight",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Number\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Number",
+          "Hidden": true,
+          "DisplayName": "MarginRight",
+          "Tooltip": "Margin between the right border of the component and the right border of the inner box (coloured edge is ignored)"
+        },
+        {
+          "Name": "MarginBottom",
+          "Category": 0,
+          "Type": "{\"Version\":\"1.346\",\"Type\":{\"Name\":\"Root\",\"Kind\":\"Number\",\"EnumString\":\"\",\"Type\":[]}}",
+          "PropertyDataTypeKey": "Number",
+          "Hidden": true,
+          "DisplayName": "MarginBottom",
+          "Tooltip": "Margin between the bottom border of the component and the bottom border of the inner box (coloured edge is ignored)"
+        }
+      ],
+      "ComponentType": "CanvasComponent",
+      "OverridableProperties": {}
+    },
+    "Index": 5,
+    "PublishOrderIndex": 0,
+    "VariantName": "",
+    "LayoutName": "",
+    "MetaDataIDKey": "",
+    "PersistMetaDataIDKey": false,
+    "IsFromScreenLayout": false,
+    "StyleName": "",
+    "Parent": "",
+    "IsDataControl": false,
+    "AllowAccessToGlobals": false,
+    "OptimizeForDevices": "Off",
+    "IsGroupControl": false,
+    "IsAutoGenerated": false,
+    "Rules": [
+      {
+        "Property": "BoxBorderColor",
+        "Category": "Data",
+        "InvariantScript": "\"#ff0000\"",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "BoxOpacity",
+        "Category": "Data",
+        "InvariantScript": "0",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "BoxFill",
+        "Category": "Data",
+        "InvariantScript": "\"#ffffff\"",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "ShadowOpacity",
+        "Category": "Data",
+        "InvariantScript": "0.5",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "ShadowColor",
+        "Category": "Data",
+        "InvariantScript": "\"#000000\"",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "ShadowBlur",
+        "Category": "Data",
+        "InvariantScript": "5",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "ShadowOffsetY",
+        "Category": "Data",
+        "InvariantScript": "0",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "ShadowOffsetX",
+        "Category": "Data",
+        "InvariantScript": "0",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "EdgePosition",
+        "Category": "Data",
+        "InvariantScript": "\"left\"",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "EdgePadding",
+        "Category": "Data",
+        "InvariantScript": "0",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "EdgeWidth",
+        "Category": "Data",
+        "InvariantScript": "8",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "EdgeColor",
+        "Category": "Data",
+        "InvariantScript": "\"#00A2E8\"",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "ShowEdge",
+        "Category": "Data",
+        "InvariantScript": "true",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "BoxBorderWidth",
+        "Category": "Data",
+        "InvariantScript": "0",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "MarginLeft",
+        "Category": "Data",
+        "InvariantScript": "Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0)",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "MarginTop",
+        "Category": "Data",
+        "InvariantScript": "Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY,0)",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "MarginRight",
+        "Category": "Data",
+        "InvariantScript": "Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0)",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "MarginBottom",
+        "Category": "Data",
+        "InvariantScript": "Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0)",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "ZIndex",
+        "Category": "Design",
+        "InvariantScript": "1",
+        "RuleProviderType": "Unknown"
+      },
+      {
+        "Property": "Y",
+        "Category": "Design",
+        "InvariantScript": "0",
+        "RuleProviderType": "Unknown"
+      },
+      {
+        "Property": "X",
+        "Category": "Design",
+        "InvariantScript": "0",
+        "RuleProviderType": "Unknown"
+      },
+      {
+        "Property": "Width",
+        "Category": "Design",
+        "InvariantScript": "320",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "Height",
+        "Category": "Design",
+        "InvariantScript": "200",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "Fill",
+        "Category": "Design",
+        "InvariantScript": "RGBA(0, 0, 0, 0)",
+        "RuleProviderType": "System"
+      },
+      {
+        "Property": "OnReset",
+        "Category": "Behavior",
+        "InvariantScript": "// Component by Emmanuel GALLIS (@R3dKap), created on 10-oct-2019, updated on 24-nov-2019\r\nfalse",
+        "RuleProviderType": "System"
+      }
+    ],
+    "ControlPropertyState": [
+      "Fill",
+      {
+        "InvariantPropertyName": "Height",
+        "AutoRuleBindingEnabled": false,
+        "AutoRuleBindingString": "",
+        "NameMapSourceSchema": "?",
+        "IsLockable": false,
+        "AFDDataSourceName": ""
+      },
+      {
+        "InvariantPropertyName": "Width",
+        "AutoRuleBindingEnabled": false,
+        "AutoRuleBindingString": "",
+        "NameMapSourceSchema": "?",
+        "IsLockable": false,
+        "AFDDataSourceName": ""
+      },
+      "X",
+      "Y",
+      "ZIndex",
+      "ShadowOffsetX",
+      "ShadowOffsetY",
+      "ShadowBlur",
+      "ShadowColor",
+      {
+        "InvariantPropertyName": "ShadowOpacity",
+        "AutoRuleBindingEnabled": false,
+        "AutoRuleBindingString": "100",
+        "NameMapSourceSchema": "?",
+        "IsLockable": false,
+        "AFDDataSourceName": ""
+      },
+      "BoxFill",
+      {
+        "InvariantPropertyName": "BoxOpacity",
+        "AutoRuleBindingEnabled": false,
+        "AutoRuleBindingString": "100",
+        "NameMapSourceSchema": "?",
+        "IsLockable": false,
+        "AFDDataSourceName": ""
+      },
+      "BoxBorderColor",
+      "BoxBorderWidth",
+      "ShowEdge",
+      "EdgeColor",
+      "EdgeWidth",
+      "EdgePadding",
+      "EdgePosition",
+      {
+        "InvariantPropertyName": "MarginLeft",
+        "AutoRuleBindingEnabled": false,
+        "AutoRuleBindingString": "100",
+        "NameMapSourceSchema": "?",
+        "IsLockable": false,
+        "AFDDataSourceName": ""
+      },
+      {
+        "InvariantPropertyName": "MarginTop",
+        "AutoRuleBindingEnabled": false,
+        "AutoRuleBindingString": "100",
+        "NameMapSourceSchema": "?",
+        "IsLockable": false,
+        "AFDDataSourceName": ""
+      },
+      {
+        "InvariantPropertyName": "MarginRight",
+        "AutoRuleBindingEnabled": false,
+        "AutoRuleBindingString": "100",
+        "NameMapSourceSchema": "?",
+        "IsLockable": false,
+        "AFDDataSourceName": ""
+      },
+      {
+        "InvariantPropertyName": "MarginBottom",
+        "AutoRuleBindingEnabled": false,
+        "AutoRuleBindingString": "100",
+        "NameMapSourceSchema": "?",
+        "IsLockable": false,
+        "AFDDataSourceName": ""
+      },
+      {
+        "InvariantPropertyName": "OnReset",
+        "AutoRuleBindingEnabled": false,
+        "AutoRuleBindingString": "",
+        "NameMapSourceSchema": "?",
+        "IsLockable": false,
+        "AFDDataSourceName": ""
+      }
+    ],
+    "IsLocked": false,
+    "ControlUniqueId": "14",
+    "Children": [
+      {
+        "Type": "ControlInfo",
+        "Name": "imgBox",
+        "HasDynamicProperties": false,
+        "Template": {
+          "Id": "http://microsoft.com/appmagic/image",
+          "Version": "2.2.3",
+          "LastModifiedTimestamp": "0",
+          "Name": "image",
+          "FirstParty": true,
+          "IsPremiumPcfControl": false,
+          "IsCustomGroupControlTemplate": false,
+          "CustomGroupControlTemplateName": "",
+          "IsComponentDefinition": false,
+          "OverridableProperties": {}
+        },
+        "Index": 0,
+        "PublishOrderIndex": 199,
+        "VariantName": "",
+        "LayoutName": "",
+        "MetaDataIDKey": "",
+        "PersistMetaDataIDKey": false,
+        "IsFromScreenLayout": false,
+        "StyleName": "defaultImageStyle",
+        "Parent": "ShadowBox",
+        "IsDataControl": false,
+        "AllowAccessToGlobals": true,
+        "OptimizeForDevices": "Off",
+        "IsGroupControl": false,
+        "IsAutoGenerated": false,
+        "Rules": [
+          {
+            "Property": "Image",
+            "Category": "Data",
+            "InvariantScript": "\"data:image/svg+xml,\" & EncodeUrl(\n    \"<?xml version='1.0' encoding='UTF-8' standalone='no'?>\n<!DOCTYPE svg PUBLIC '-//W3C//DTD SVG 1.1//EN' 'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'>\n<svg version='1.1'\n    xmlns='http://www.w3.org/2000/svg'\n    xmlns:xlink='http://www.w3.org/1999/xlink' preserveAspectRatio='xMidYMid meet' viewBox='0 0 \" & imgBox.Width & \" \" & imgBox.Height & \"' width='\" & imgBox.Width & \"' height='\" & imgBox.Height & \"'>\n    <defs>\" &\n    // ----- Box for fill\n \"<path d='\" &\n // Upper left\n \"M\" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0) & \" \" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY,0) &\n    // Upper right\n \"L\" & imgBox.Width - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0) & \" \" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY, 0) &\n    // Lower right\n \"L\" & imgBox.Width - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0) & \" \" & imgBox.Height - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0) &\n    // Lower left\n \"L\" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0) & \" \" & imgBox.Height - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0) & \n \"Z' id='box' stroke='\" & ShadowBox.BoxBorderColor & \"' stroke-width='\" & ShadowBox.BoxBorderWidth & \"'></path>\n    </defs>\n    <g>\n        <g>\n            <filter id='shadow' x='-20%' y='-20%' width='200%' height='200%' filterUnits='userSpaceOnUse' primitiveUnits='userSpaceOnUse'>\n                <feFlood></feFlood>\n                <feComposite in2='SourceAlpha' operator='in'></feComposite>\n                <feGaussianBlur stdDeviation='\" & ShadowBox.ShadowBlur & \"'></feGaussianBlur>\n                <feOffset dx='\" & ShadowBox.ShadowOffsetX & \"' dy='\" & ShadowBox.ShadowOffsetY & \"' result='afterOffset'></feOffset>\n                <feFlood flood-color='\" & ShadowBox.ShadowColor & \"' flood-opacity='\" & Substitute(Text(ShadowBox.ShadowOpacity), \",\", \".\") & \"'></feFlood>\n                <feComposite in2='afterOffset' operator='in'></feComposite>\n                <feMorphology operator='dilate' radius='1'></feMorphology>\n                <feComposite in2='SourceAlpha' operator='out'></feComposite>\n            </filter>\" &\n            // ----- Box for shadow\n \"<path d='\" &\n // Upper left\n \"M\" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0) & \" \" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY, 0) &\n    // Upper right\n \"L\" & imgBox.Width - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0) & \" \" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY, 0) &\n    // Lower right\n \"L\" & imgBox.Width - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0) & \" \" & imgBox.Height - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0) &\n    // Lower left\n \"L\" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0) & \" \" & imgBox.Height - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0) & \n \"Z' id='Component1' filter='url(#shadow)'></path>\n        </g>\n        <use xlink:href='#box' opacity='1' fill='\" & ShadowBox.BoxFill & \"' fill-opacity='\" & Substitute(Text(ShadowBox.BoxOpacity), \",\", \".\") & \"'></use>\n    </g>\n    <g>\n        \" &\n        // ----- Edge\n If(\n        ShadowBox.ShowEdge,\n        Switch(\n            ShadowBox.EdgePosition,\n            \"left\",// -- Position: left\n            \"<path d='\" &\n        // Upper left\n \"M\" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0) + ShadowBox.EdgePadding & \" \" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY, 0) + ShadowBox.EdgePadding &\n        // Upper right\n \"L\" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0) + ShadowBox.EdgePadding + ShadowBox.EdgeWidth & \" \" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY, 0) + ShadowBox.EdgePadding &\n        // Lower right\n \"L\" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0) + ShadowBox.EdgePadding + ShadowBox.EdgeWidth & \" \" & imgBox.Height - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0) - ShadowBox.EdgePadding &\n        // Lower left\n \"L\" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0) + ShadowBox.EdgePadding & \" \" & imgBox.Height - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0) - ShadowBox.EdgePadding & \n \"Z' id='box' stroke-width='0' fill='\" & ShadowBox.EdgeColor & \"'></path>\",\n            \"top\",// -- Position: top\n            \"<path d='\" &\n        // Upper left\n \"M\" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0) + ShadowBox.EdgePadding & \" \" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY, 0) + ShadowBox.EdgePadding &\n        // Upper right\n \"L\" & imgBox.Width - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0) - ShadowBox.EdgePadding & \" \" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY, 0) + ShadowBox.EdgePadding &\n        // Lower right\n \"L\" & imgBox.Width - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0) - ShadowBox.EdgePadding & \" \" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY, 0) + ShadowBox.EdgePadding + ShadowBox.EdgeWidth &\n        // Lower left\n \"L\" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0) + ShadowBox.EdgePadding & \" \" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY, 0) + ShadowBox.EdgePadding + ShadowBox.EdgeWidth & \n \"Z' id='box' stroke-width='0' fill='\" & ShadowBox.EdgeColor & \"'></path>\",\n            \"right\",// -- Position: right\n            \"<path d='\" &\n        // Upper left\n \"M\" & imgBox.Width - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0) - ShadowBox.EdgePadding - ShadowBox.EdgeWidth & \" \" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY, 0) + ShadowBox.EdgePadding &\n        // Upper right\n \"L\" & imgBox.Width - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0) - ShadowBox.EdgePadding & \" \" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetY, 0) + ShadowBox.EdgePadding &\n        // Lower right\n \"L\" & imgBox.Width - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0) - ShadowBox.EdgePadding & \" \" & imgBox.Height - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0) - ShadowBox.EdgePadding &\n        // Lower left\n \"L\" & imgBox.Width - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0) - ShadowBox.EdgePadding - ShadowBox.EdgeWidth & \" \" & imgBox.Height - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0) - ShadowBox.EdgePadding & \n \"Z' id='box' stroke-width='0' fill='\" & ShadowBox.EdgeColor & \"'></path>\",\n            \"bottom\",// -- Position: bottom\n            \"<path d='\" &\n        // Upper left\n \"M\" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0) + ShadowBox.EdgePadding & \" \" & imgBox.Height - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0) - ShadowBox.EdgePadding - ShadowBox.EdgeWidth &\n        // Upper right\n \"L\" & imgBox.Width - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0) - ShadowBox.EdgePadding & \" \" & imgBox.Height - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0) - ShadowBox.EdgePadding - ShadowBox.EdgeWidth &\n        // Lower right\n \"L\" & imgBox.Width - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetX, 0) - ShadowBox.EdgePadding & \" \" & imgBox.Height - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0) - ShadowBox.EdgePadding &\n        // Lower left\n \"L\" & Max(ShadowBox.ShadowBlur * 3 - ShadowBox.ShadowOffsetX, 0) + ShadowBox.EdgePadding & \" \" & imgBox.Height - Max(ShadowBox.ShadowBlur * 3 + ShadowBox.ShadowOffsetY, 0) - ShadowBox.EdgePadding & \n \"Z' id='box' stroke-width='0' fill='\" & ShadowBox.EdgeColor & \"'></path>\"\n        )\n    ) & \"\n    </g>\n</svg>\"\n)",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "ContentLanguage",
+            "Category": "Data",
+            "InvariantScript": "\"\"",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "RadiusBottomLeft",
+            "Category": "Design",
+            "InvariantScript": "0",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "HoverFill",
+            "Category": "Design",
+            "InvariantScript": "ColorFade(imgBox.Fill, 20%)",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "Width",
+            "Category": "Design",
+            "InvariantScript": "Parent.Width",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "Height",
+            "Category": "Design",
+            "InvariantScript": "Parent.Height",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "Fill",
+            "Category": "Design",
+            "InvariantScript": "RGBA(0, 0, 0, 0)",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "DisabledFill",
+            "Category": "Design",
+            "InvariantScript": "RGBA(244, 244, 244, 1)",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "PressedFill",
+            "Category": "Design",
+            "InvariantScript": "ColorFade(imgBox.Fill, -20%)",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "ImagePosition",
+            "Category": "Design",
+            "InvariantScript": "ImagePosition.Fit",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "Y",
+            "Category": "Design",
+            "InvariantScript": "0",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "PressedBorderColor",
+            "Category": "Design",
+            "InvariantScript": "ColorFade(imgBox.BorderColor, -20%)",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "HoverBorderColor",
+            "Category": "Design",
+            "InvariantScript": "ColorFade(imgBox.BorderColor, 20%)",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "BorderColor",
+            "Category": "Design",
+            "InvariantScript": "RGBA(0, 18, 107, 1)",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "RadiusTopLeft",
+            "Category": "Design",
+            "InvariantScript": "0",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "FocusedBorderColor",
+            "Category": "Design",
+            "InvariantScript": "imgBox.BorderColor",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "ImageRotation",
+            "Category": "Design",
+            "InvariantScript": "ImageRotation.None",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "X",
+            "Category": "Design",
+            "InvariantScript": "0",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "RadiusTopRight",
+            "Category": "Design",
+            "InvariantScript": "0",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "ZIndex",
+            "Category": "Design",
+            "InvariantScript": "1",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "RadiusBottomRight",
+            "Category": "Design",
+            "InvariantScript": "0",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "DisabledBorderColor",
+            "Category": "Design",
+            "InvariantScript": "RGBA(166, 166, 166, 1)",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "BorderThickness",
+            "Category": "Design",
+            "InvariantScript": "0",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "FocusedBorderThickness",
+            "Category": "Design",
+            "InvariantScript": "2",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "BorderStyle",
+            "Category": "Design",
+            "InvariantScript": "BorderStyle.Solid",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "PaddingTop",
+            "Category": "Design",
+            "InvariantScript": "0",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "PaddingRight",
+            "Category": "Design",
+            "InvariantScript": "0",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "PaddingBottom",
+            "Category": "Design",
+            "InvariantScript": "0",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "PaddingLeft",
+            "Category": "Design",
+            "InvariantScript": "0",
+            "RuleProviderType": "Unknown"
+          },
+          {
+            "Property": "DisplayMode",
+            "Category": "Design",
+            "InvariantScript": "DisplayMode.Edit",
+            "RuleProviderType": "Unknown"
+          }
+        ],
+        "ControlPropertyState": [
+          {
+            "InvariantPropertyName": "Image",
+            "AutoRuleBindingEnabled": false,
+            "AutoRuleBindingString": "SampleImage",
+            "NameMapSourceSchema": "?",
+            "IsLockable": false,
+            "AFDDataSourceName": ""
+          },
+          "ImagePosition",
+          "ImageRotation",
+          "X",
+          "Y",
+          {
+            "InvariantPropertyName": "Width",
+            "AutoRuleBindingEnabled": false,
+            "AutoRuleBindingString": "",
+            "NameMapSourceSchema": "?",
+            "IsLockable": false,
+            "AFDDataSourceName": ""
+          },
+          {
+            "InvariantPropertyName": "Height",
+            "AutoRuleBindingEnabled": false,
+            "AutoRuleBindingString": "",
+            "NameMapSourceSchema": "?",
+            "IsLockable": false,
+            "AFDDataSourceName": ""
+          },
+          "Fill",
+          "DisabledFill",
+          "PressedFill",
+          "HoverFill",
+          "BorderColor",
+          "DisabledBorderColor",
+          "PressedBorderColor",
+          "HoverBorderColor",
+          "FocusedBorderColor",
+          "BorderStyle",
+          "DisplayMode",
+          "ZIndex",
+          "RadiusTopLeft",
+          "RadiusTopRight",
+          "RadiusBottomLeft",
+          "RadiusBottomRight",
+          "BorderThickness",
+          "FocusedBorderThickness",
+          {
+            "InvariantPropertyName": "PaddingTop",
+            "AutoRuleBindingEnabled": false,
+            "AutoRuleBindingString": "",
+            "NameMapSourceSchema": "?",
+            "IsLockable": false,
+            "AFDDataSourceName": ""
+          },
+          {
+            "InvariantPropertyName": "PaddingRight",
+            "AutoRuleBindingEnabled": false,
+            "AutoRuleBindingString": "",
+            "NameMapSourceSchema": "?",
+            "IsLockable": false,
+            "AFDDataSourceName": ""
+          },
+          {
+            "InvariantPropertyName": "PaddingBottom",
+            "AutoRuleBindingEnabled": false,
+            "AutoRuleBindingString": "",
+            "NameMapSourceSchema": "?",
+            "IsLockable": false,
+            "AFDDataSourceName": ""
+          },
+          {
+            "InvariantPropertyName": "PaddingLeft",
+            "AutoRuleBindingEnabled": false,
+            "AutoRuleBindingString": "",
+            "NameMapSourceSchema": "?",
+            "IsLockable": false,
+            "AFDDataSourceName": ""
+          },
+          "ContentLanguage"
+        ],
+        "IsLocked": false,
+        "ControlUniqueId": "15",
+        "Children": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,228 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    BackEnabled: =false
+    OnStart: |-
+      =Set(
+          TableLookup,
+          [
+              {
+                  Label: "",
+                  Value: Blank()
+              },{
+                  Label: "UC",
+                  Value: 0
+              },
+              {
+                  Label: "1-",
+                  Value: 0.75
+              },
+              {
+                  Label: "1",
+                  Value: 1
+              },
+              {
+                  Label: "1+",
+                  Value: 1.25
+              },
+              {
+                  Label: "2-",
+                  Value: 1.75
+              },
+              {
+                  Label: "2",
+                  Value: 2
+              },
+              {
+                  Label: "2+",
+                  Value: 2.25
+              },
+              {
+                  Label: "3-",
+                  Value: 2.75
+              },
+              {
+                  Label: "3",
+                  Value: 3
+              },
+              {
+                  Label: "3+",
+                  Value: 3.25
+              },
+              {
+                  Label: "4-",
+                  Value: 3.75
+              },
+              {
+                  Label: "4",
+                  Value: 4
+              },
+              {
+                  Label: "4+",
+                  Value: 4.25
+              }
+          ]
+      );
+      Set(
+          TableStar,
+          [
+              {
+                  Label: 0,
+                  Value: 0
+              },
+              {
+                  Label: 1,
+                  Value: 0.75
+              },
+              {
+                  Label: 1,
+                  Value: 1
+              },
+              {
+                  Label: 1,
+                  Value: 1.25
+              },
+              {
+                  Label: 2,
+                  Value: 1.75
+              },
+              {
+                  Label: 2,
+                  Value: 2
+              },
+              {
+                  Label: 2,
+                  Value: 2.25
+              },
+              {
+                  Label: 3,
+                  Value: 2.75
+              },
+              {
+                  Label: 3,
+                  Value: 3
+              },
+              {
+                  Label: 3,
+                  Value: 3.25
+              },
+              {
+                  Label: 4,
+                  Value: 3.75
+              },
+              {
+                  Label: 4,
+                  Value: 4
+              },
+              {
+                  Label: 4,
+                  Value: 4.25
+              }
+          ]
+      );
+      //RI_Usage.Run(Office365Users.MyProfile().DisplayName);
+      Set(
+          VarUser,
+          Office365Users.MyProfile().DisplayName
+      );
+      Set(
+          VarFullUser,
+          Office365Users.MyProfile()
+      );
+      If(
+          Not(VarFullUser.Department = "Cardiff School of Sport and Health Sciences"),
+          Set(
+              VarBlockView,
+              true
+          )
+      );
+      Set(
+          varCollREF,
+          'AppPubs-Fetch'.Run(VarUser).collref
+      );
+      ClearCollect(
+          NewCollPeopleREFbase,
+          Table(
+              ForAll(
+                  ParseJSON(varCollREF),
+                  {
+                      Date_Accepted: DateValue(ThisRecord.Date_Accepted),
+                      Full_Name: Text(ThisRecord.Full_Name),
+                      Full_Name2: Text(ThisRecord.Full_Name2),
+                      Full_Name3: Text(ThisRecord.Full_Name3),
+                      Full_Name4: Text(ThisRecord.Full_Name4),
+                      Full_Name5: Text(ThisRecord.Full_Name5),
+                      Overall_Rating: Value(ThisRecord.Overall_Rating),
+                      Rev1_Rating: Value(ThisRecord.Rev1_Rating),
+                      Rev2_Rating: Value(ThisRecord.Rev2_Rating),
+                      Rev1_Originality: Value(ThisRecord.Rev1_Originality),
+                      Rev2_Originality: Value(ThisRecord.Rev2_Originality),
+                      Rev1_Significance: Value(ThisRecord.Rev1_Significance),
+                      Rev2_Significance: Value(ThisRecord.Rev2_Significance),
+                      Rev1_Rigour: Value(ThisRecord.Rev1_Rigour),
+                      Rev2_Rigour: Value(ThisRecord.Rev2_Rigour),
+                      Title1: Text(ThisRecord.Title1),
+                      Rev1_O_Comment: Text(ThisRecord.Rev1_O_Comment),
+                      Rev2_O_Comment: Text(ThisRecord.Rev2_O_Comment),
+                      Ext_O_Comment: Text(ThisRecord.Ext_O_Comment),
+                      Rev1_S_Comment: Text(ThisRecord.Rev1_S_Comment),
+                      Rev2_S_Comment: Text(ThisRecord.Rev2_S_Comment),
+                      Ext_S_Comment: Text(ThisRecord.Ext_S_Comment),
+                      Rev1_R_Comment: Text(ThisRecord.Rev1_R_Comment),
+                      Rev2_R_Comment: Text(ThisRecord.Rev2_R_Comment),
+                      Ext_R_Comment: Text(ThisRecord.Ext_R_Comment),
+                      Panel_Summary: Text(ThisRecord.Panel_Summary),
+                      Justification: Text(ThisRecord.Justification),
+                      Self_Rating: Value(ThisRecord.Self_Rating),
+                      Self_O: Value(ThisRecord.Self_O),
+                      Self_S: Value(ThisRecord.Self_S),
+                      Self_R: Value(ThisRecord.Self_R),
+                      Ext_Rating: Value(ThisRecord.Ext_Rating),
+                      Ext_O: Value(ThisRecord.Ext_O),
+                      Ext_S: Value(ThisRecord.Ext_S),
+                      Ext_R: Value(ThisRecord.Ext_R)
+                  }
+              )
+          )
+      );
+      ClearCollect(
+          CollPeopleREFbase2,
+          AddColumns(
+              NewCollPeopleREFbase,
+              WhichAuthor,
+              If(
+                  VarUser = Full_Name,
+                  "First Met Author",
+                  VarUser = Full_Name2,
+                  "Second Met Author",
+                  VarUser = Full_Name3,
+                  "Third Met Author",
+                  VarUser = Full_Name4,
+                  "Fourth Met Author",
+                  VarUser = Full_Name5,
+                  "Fifth Met Author"
+              )
+          )
+      );
+      ClearCollect(
+          CollPub2,
+          Sort(
+              CollPeopleREFbase2,
+              "Acceptance_Date",
+              SortOrder.Descending
+          )
+      )
+    StartScreen: |-
+      =//ScrPub
+      If(
+          Param("selfAssess") = "1",
+          PipelineSelfAssess,
+          ScrPub
+      )

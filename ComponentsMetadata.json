@@ -1,0 +1,25 @@
+{
+  "Components": [
+    {
+      "Name": "Hamburger",
+      "TemplateName": "50bfbbd6ebb1482e80d71fcc9749d9f0",
+      "Description": "",
+      "AllowCustomization": true,
+      "AllowAccessToGlobals": false
+    },
+    {
+      "Name": "Component1",
+      "TemplateName": "fd1a453260f5419ba169494777a4643f",
+      "Description": "",
+      "AllowCustomization": true,
+      "AllowAccessToGlobals": false
+    },
+    {
+      "Name": "ShadowBox",
+      "TemplateName": "58da188b38334d5ab83473498fc3647c",
+      "Description": "",
+      "AllowCustomization": true,
+      "AllowAccessToGlobals": false
+    }
+  ]
+}

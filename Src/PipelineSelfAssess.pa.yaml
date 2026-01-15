@@ -1,0 +1,486 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  PipelineSelfAssess:
+    Properties:
+      Fill: =
+      LoadingSpinnerColor: =RGBA(0, 51, 102, 1)
+      OnVisible: |-
+        =Set(
+            varSelfAssessID,
+            Param("selfAssessID")
+        );
+        Set(
+            varResponseObject,
+            ParseJSON(AppSelfAssess.Run(varSelfAssessID).selfobject)
+        );
+        Set(
+            varSelfTitle1,
+            Text(varResponseObject.Title1)
+        );
+        Set(
+            varSelfJustification,
+            Text(varResponseObject.Justification)
+        );
+        Set(
+            varSelf_O,
+            varResponseObject.Self_O
+        );
+        Set(
+            varSelf_S,
+            varResponseObject.Self_S
+        );
+        Set(
+            varSelf_R,
+            varResponseObject.Self_R
+        );
+        Set(
+            varSelf_Rating,
+            varResponseObject.Self_Rating
+        )
+    Children:
+      - Button1_9:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            DisplayMode: =DisplayMode.View
+            Fill: =RGBA(24, 153, 153, 0.51)
+            Font: =Font.'Open Sans'
+            Height: =125
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(0, 51, 102, 1), -20%)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Text: =""
+            Width: =1366
+      - TextInput3:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Default: =varSelfTitle1
+            DisplayMode: =DisplayMode.Disabled
+            Font: =Font.'Open Sans'
+            Height: =74
+            HoverBorderColor: =RGBA(0, 89, 178, 1)
+            HoverFill: =RGBA(153, 205, 255, 1)
+            Mode: =TextMode.MultiLine
+            Width: =818
+            X: =302
+            Y: =25
+      - TextInput3_1:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Default: =varSelfAssessID
+            DisplayMode: =DisplayMode.Disabled
+            Font: =Font.'Open Sans'
+            Height: =54
+            HoverBorderColor: =RGBA(0, 89, 178, 1)
+            HoverFill: =RGBA(153, 205, 255, 1)
+            Width: =170
+            X: =33
+            Y: =35
+      - Label59:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 89, 178, 1)
+            Font: =Font.'Open Sans'
+            Text: ="Title:"
+            Width: =74
+            X: =240
+            Y: =39
+      - Button15:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            DisplayMode: =If(IsBlank(tJustification.Text),DisplayMode.Disabled,DisplayMode.Edit)
+            Fill: =RGBA(0, 51, 102, 1)
+            Font: =Font.'Open Sans'
+            Height: =75
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(0, 51, 102, 1), -20%)
+            OnSelect: |-
+              ='AppSelfAssess-Save'.Run(
+                  tJustification.Text,
+                  ddSelf_Rating.Selected.Value,
+                  ddSelf_O.Selected.Value,
+                  ddSelf_S.Selected.Value,
+                  ddSelf_R.Selected.Value,
+                  varSelfAssessID
+              );
+              Set(
+                  varCollREF,
+                  'AppPubs-Fetch'.Run(VarUser).collref
+              );
+              ClearCollect(
+                  NewCollPeopleREFbase,
+                  Table(
+                      ForAll(
+                          ParseJSON(varCollREF),
+                          {
+                              Date_Accepted: DateValue(ThisRecord.Date_Accepted),
+                              Full_Name: Text(ThisRecord.Full_Name),
+                              Full_Name2: Text(ThisRecord.Full_Name2),
+                              Full_Name3: Text(ThisRecord.Full_Name3),
+                              Full_Name4: Text(ThisRecord.Full_Name4),
+                              Full_Name5: Text(ThisRecord.Full_Name5),
+                              Overall_Rating: Value(ThisRecord.Overall_Rating),
+                              Rev1_Rating: Value(ThisRecord.Rev1_Rating),
+                              Rev2_Rating: Value(ThisRecord.Rev2_Rating),
+                              Rev1_Originality: Value(ThisRecord.Rev1_Originality),
+                              Rev2_Originality: Value(ThisRecord.Rev2_Originality),
+                              Rev1_Significance: Value(ThisRecord.Rev1_Significance),
+                              Rev2_Significance: Value(ThisRecord.Rev2_Significance),
+                              Rev1_Rigour: Value(ThisRecord.Rev1_Rigour),
+                              Rev2_Rigour: Value(ThisRecord.Rev2_Rigour),
+                              Title1: Text(ThisRecord.Title1),
+                              Rev1_O_Comment: Text(ThisRecord.Rev1_O_Comment),
+                              Rev2_O_Comment: Text(ThisRecord.Rev2_O_Comment),
+                              Ext_O_Comment: Text(ThisRecord.Ext_O_Comment),
+                              Rev1_S_Comment: Text(ThisRecord.Rev1_S_Comment),
+                              Rev2_S_Comment: Text(ThisRecord.Rev2_S_Comment),
+                              Ext_S_Comment: Text(ThisRecord.Ext_S_Comment),
+                              Rev1_R_Comment: Text(ThisRecord.Rev1_R_Comment),
+                              Rev2_R_Comment: Text(ThisRecord.Rev2_R_Comment),
+                              Ext_R_Comment: Text(ThisRecord.Ext_R_Comment),
+                              Panel_Summary: Text(ThisRecord.Panel_Summary),
+                              Justification: Text(ThisRecord.Justification),
+                              Self_Rating: Value(ThisRecord.Self_Rating),
+                              Self_O: Value(ThisRecord.Self_O),
+                              Self_S: Value(ThisRecord.Self_S),
+                              Self_R: Value(ThisRecord.Self_R),
+                              Ext_Rating: Value(ThisRecord.Ext_Rating),
+                              Ext_O: Value(ThisRecord.Ext_O),
+                              Ext_S: Value(ThisRecord.Ext_S),
+                              Ext_R: Value(ThisRecord.Ext_R)
+                          }
+                      )
+                  )
+              );
+              ClearCollect(
+                  CollPeopleREFbase2,
+                  AddColumns(
+                      NewCollPeopleREFbase,
+                      WhichAuthor,
+                      If(
+                          VarUser = Full_Name,
+                          "First Met Author",
+                          VarUser = Full_Name2,
+                          "Second Met Author",
+                          VarUser = Full_Name3,
+                          "Third Met Author",
+                          VarUser = Full_Name4,
+                          "Fourth Met Author",
+                          VarUser = Full_Name5,
+                          "Fifth Met Author"
+                      )
+                  )
+              );
+              ClearCollect(
+                  CollPub2,
+                  Sort(
+                      CollPeopleREFbase2,
+                      "Acceptance_Date",
+                      SortOrder.Descending
+                  )
+              );
+              Navigate(
+                  ScrPub,
+                  ScreenTransition.Fade
+              );
+              Notify(
+                  "Your Self Assessment has been recorded - thank you",
+                  NotificationType.Success,
+                  60000
+              )
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: ="Save Changes & Submit"
+            Width: =154
+            X: =1166
+            Y: =24
+      - Canvas1_7:
+          Control: FluidGrid@2.3.0
+          Properties:
+            BorderThickness: =0
+            Height: =643
+            Width: =Parent.Width
+            Y: =125
+          Children:
+            - DataCard1_7:
+                Control: DataCard@1.0.2
+                Properties:
+                  Fill: =RGBA(237, 237, 237, 1)
+                  Height: =938
+                  Width: =Parent.Width
+                  X: =0
+                  Y: =0
+                Children:
+                  - tJustification:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Default: =varSelfJustification
+                        Font: =Font.'Open Sans'
+                        Height: =83
+                        HoverBorderColor: =RGBA(0, 89, 178, 1)
+                        HoverFill: =RGBA(153, 205, 255, 1)
+                        Mode: =TextMode.MultiLine
+                        Width: =823
+                        X: =509
+                        Y: =817
+                  - ddSelf_Rating:
+                      Control: Classic/DropDown@2.3.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        ChevronBackground: =RGBA(0, 51, 102, 1)
+                        ChevronFill: =RGBA(255, 255, 255, 1)
+                        ChevronHoverBackground: =ColorFade(RGBA(0, 51, 102, 1), -20%)
+                        ChevronHoverFill: =RGBA(255, 255, 255, 1)
+                        Default: =LookUp(TableLookup,Value = varSelf_Rating).Label
+                        Font: =Font.'Open Sans'
+                        HoverFill: =RGBA(153, 205, 255, 1)
+                        Items: =TableLookup
+                        Items.Value: =Label
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 89, 178, 1)
+                        SelectionColor: =RGBA(255, 255, 255, 1)
+                        SelectionFill: =RGBA(0, 51, 102, 1)
+                        X: =35
+                        Y: =817
+                  - ddSelf_O:
+                      Control: Classic/DropDown@2.3.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        ChevronBackground: =RGBA(0, 51, 102, 1)
+                        ChevronFill: =RGBA(255, 255, 255, 1)
+                        ChevronHoverBackground: =ColorFade(RGBA(0, 51, 102, 1), -20%)
+                        ChevronHoverFill: =RGBA(255, 255, 255, 1)
+                        Default: =LookUp(TableLookup,Value = varSelf_O).Label
+                        Font: =Font.'Open Sans'
+                        HoverFill: =RGBA(153, 205, 255, 1)
+                        Items: =TableLookup
+                        Items.Value: =Label
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 89, 178, 1)
+                        SelectionColor: =RGBA(255, 255, 255, 1)
+                        SelectionFill: =RGBA(0, 51, 102, 1)
+                        X: =997
+                        Y: =236
+                  - ddSelf_S:
+                      Control: Classic/DropDown@2.3.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        ChevronBackground: =RGBA(0, 51, 102, 1)
+                        ChevronFill: =RGBA(255, 255, 255, 1)
+                        ChevronHoverBackground: =ColorFade(RGBA(0, 51, 102, 1), -20%)
+                        ChevronHoverFill: =RGBA(255, 255, 255, 1)
+                        Default: =LookUp(TableLookup,Value = varSelf_S).Label
+                        Font: =Font.'Open Sans'
+                        HoverFill: =RGBA(153, 205, 255, 1)
+                        Items: =TableLookup
+                        Items.Value: =Label
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 89, 178, 1)
+                        SelectionColor: =RGBA(255, 255, 255, 1)
+                        SelectionFill: =RGBA(0, 51, 102, 1)
+                        X: =997
+                        Y: =429
+                  - ddSelf_R:
+                      Control: Classic/DropDown@2.3.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        ChevronBackground: =RGBA(0, 51, 102, 1)
+                        ChevronFill: =RGBA(255, 255, 255, 1)
+                        ChevronHoverBackground: =ColorFade(RGBA(0, 51, 102, 1), -20%)
+                        ChevronHoverFill: =RGBA(255, 255, 255, 1)
+                        Default: =LookUp(TableLookup,Value = varSelf_R).Label
+                        Font: =Font.'Open Sans'
+                        HoverFill: =RGBA(153, 205, 255, 1)
+                        Items: =TableLookup
+                        Items.Value: =Label
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 89, 178, 1)
+                        SelectionColor: =RGBA(255, 255, 255, 1)
+                        SelectionFill: =RGBA(0, 51, 102, 1)
+                        X: =1004
+                        Y: =630
+                  - Label59_31:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =62
+                        Text: ="Please provide a justification for your ratings (up to 800 characters)"
+                        Width: =384
+                        X: =509
+                        Y: =747
+                  - Label59_32:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =43
+                        Text: ="Overall, how would you rate this submission?"
+                        Width: =325
+                        X: =35
+                        Y: =766
+                  - Label59_33:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Text: ="Originality"
+                        X: =35
+                        Y: =169
+                  - Label59_34:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Text: ="Significance"
+                        X: =35
+                        Y: =347
+                  - Label59_35:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Text: ="Rigour"
+                        X: =35
+                        Y: =544
+                  - Label59_36:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =127
+                        Size: =12
+                        Text: |-
+                          ="On the criterion of Originality, how would you rate this submission?
+                          UC = unclassified
+
+                          Originality will be understood as the extent to which the output makes an important and innovative contribution to understanding and knowledge in the field (further information can be found in the link above). "
+                        Width: =839
+                        X: =35
+                        Y: =193
+                  - Label63_2:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =104
+                        Text: |-
+                          ="Self-assessment on REF criteria
+                          Please answer the questions below bearing in mind the Research Excellence Framework criteria of Originality, Significance, and Rigour.
+
+                          For more information on scoring, please refer to the University guidance for reviewers."
+                        Width: =1213
+                        X: =21
+                        Y: =18
+                  - Label65_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Color: =RGBA(0, 80, 160, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =30
+                        OnSelect: |-
+                          =Launch(
+                              "https://outlookuwicac.sharepoint.com/:b:/r/sites/RIS/Shared%20Documents/REF%20criteria%20guidance.pdf",
+                              {},
+                              LaunchTarget.New
+                          )
+                        Text: ="https://outlookuwicac.sharepoint.com/:b:/r/sites/RIS/Shared%20Documents/REF%20criteria%20guidance.pdf"
+                        Width: =972
+                        X: =22
+                        Y: =112
+                  - Label59_37:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =159
+                        Size: =12
+                        Text: |-
+                          ="On the criterion of Significance, how would you rate this submission?
+                          UC = unclassified
+
+                          Significance will be understood as the extent to which the work has influenced, or has the capacity to influence knowledge and scholarly thought, or the development and understanding of policy and/or practice (further information can be found in the link above)."
+                        Width: =886
+                        X: =35
+                        Y: =369
+                  - Label59_38:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =159
+                        Size: =12
+                        Text: |-
+                          ="On the criterion of Rigour, how would you rate this submission?
+                          UC = unclassified
+
+                          Rigour will be understood as the extent to which the work demonstrates intellectual coherence and integrity, and adopts robust and appropriate concepts, analyses, theories and methodologies (further information can be found in the link above)."
+                        Width: =875
+                        X: =35
+                        Y: =565
+                  - Icon27_3:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Color: =RGBA(0, 89, 178, 1)
+                        DisabledColor: =RGBA(0, 121, 187, 1)
+                        DisplayMode: =DisplayMode.Disabled
+                        Height: =161
+                        Icon: =Icon.ChevronRight
+                        Width: =92
+                        X: =893
+                        Y: =176
+                  - Icon27_4:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Color: =RGBA(0, 89, 178, 1)
+                        DisabledColor: =RGBA(0, 121, 187, 1)
+                        DisplayMode: =DisplayMode.Disabled
+                        Height: =161
+                        Icon: =Icon.ChevronRight
+                        Width: =92
+                        X: =897
+                        Y: =369
+                  - Icon27_5:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        BorderColor: =RGBA(0, 89, 178, 1)
+                        Color: =RGBA(0, 89, 178, 1)
+                        DisabledColor: =RGBA(0, 121, 187, 1)
+                        DisplayMode: =DisplayMode.Disabled
+                        Height: =161
+                        Icon: =Icon.ChevronRight
+                        Width: =92
+                        X: =897
+                        Y: =570
